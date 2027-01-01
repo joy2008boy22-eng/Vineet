@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0f30">
+  <meta name="description" content="Tap the gift to reveal a New Year greeting and a burst of fireworks.">
+  <title>Happy New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --sky: #171a4a;
+      --deep: #0d0f30;
+      --gold: #ffc857;
+      --red: #e23e57;
+      --dark: #b82a46;
+      --ink: #fff6e5;
+      box-sizing: border-box;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      overflow: hidden;
+      background: var(--deep);
+      color: var(--ink);
+      font-family: Nunito, sans-serif;
+      text-align: center;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    main {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      min-height: 100svh;
+      place-items: center;
+      padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+      background: radial-gradient(circle at 50% 60%, var(--sky), var(--deep) 75%);
+    }
+
+    main > * {
+      grid-area: 1 / 1;
+      padding: 20px;
+    }
+
+    button {
+      border: 0;
+      background: none;
+      color: inherit;
+      font: 700 1.1rem Nunito, sans-serif;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 5px;
+      border-radius: 12px;
+    }
+
+    .gift {
+      transition: opacity 0.4s 0.6s, visibility 0s 1s;
+    }
+
+    .gift-title {
+      display: block;
+      font: 600 2rem Fraunces, serif;
+    }
+
+    .box {
+      position: relative;
+      display: block;
+      width: 180px;
+      height: 170px;
+      margin: 40px auto 32px;
+      animation: wiggle 2s infinite;
+    }
+
+    .base,
+    .lid {
+      position: absolute;
+      border-radius: 6px;
+      background: linear-gradient(90deg, transparent 40%, var(--gold) 40% 60%, transparent 60%), var(--red);
+    }
+
+    .base {
+      inset: 52px 10px 0;
+    }
+
+    .lid {
+      top: 22px;
+      right: 0;
+      left: 0;
+      height: 36px;
+      background-color: var(--dark);
+      transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.5s 0.4s;
+    }
+
+    .lid::before,
+    .lid::after {
+      position: absolute;
+      bottom: 100%;
+      left: 46px;
+      width: 42px;
+      height: 28px;
+      border: 9px solid var(--gold);
+      border-radius: 50% 50% 10% 50%;
+      content: "";
+    }
+
+    .lid::after {
+      left: 92px;
+      border-radius: 50% 50% 50% 10%;
+    }
+
+    @keyframes wiggle {
+      0%, 70%, 100% { transform: rotate(0); }
+      76%, 88% { transform: rotate(-6deg); }
+      82%, 94% { transform: rotate(6deg); }
+    }
+
+    .msg {
+      visibility: hidden;
+      opacity: 0;
+      transform: scale(0.4);
+      transition: 0.8s 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      color: var(--gold);
+      font: 900 clamp(3rem, 16vw, 5.5rem) / 1.05 Fraunces, serif;
+    }
+
+    .msg p {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      line-height: 1.6;
+    }
+
+    .again {
+      margin-top: 10px;
+      padding: 10px 22px;
+      border: 2px solid var(--gold);
+      border-radius: 99px;
+    }
+
+    .open .gift {
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    .open .box {
+      animation: none;
+    }
+
+    .open .lid {
+      transform: translate(70px, -180px) rotate(40deg);
+      opacity: 0;
+    }
+
+    .open .msg {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <button class="gift" type="button">
+      <span class="gift-title">Your surprise</span>
+      <span class="box" aria-hidden="true"><span class="base"></span><span class="lid"></span></span>
+      Tap the gift to open
+    </button>
+    <section class="msg" aria-live="polite" aria-hidden="true">
+      <h1>Happy<br>New Year!</h1>
+      <p>Wishing you joy, peace<br>and new beginnings.</p>
+      <p>May the year ahead shine bright!<br><strong>2027</strong></p>
+      <button class="again" type="button">Wrap it again</button>
+    </section>
+  </main>
+  <canvas aria-hidden="true"></canvas>
+  <script>
+    const canvas = document.querySelector("canvas");
+    const context = canvas.getContext("2d");
+    const main = document.querySelector("main");
+    const gift = document.querySelector(".gift");
+    const message = document.querySelector(".msg");
+    const again = document.querySelector(".again");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let particles = [];
+    let timers = [];
+    let running = false;
+
+    function resizeCanvas() {
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.round(window.innerWidth * ratio);
+      canvas.height = Math.round(window.innerHeight * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    function burst(x, y) {
+      const colors = ["#ffc857", "#e23e57", "#5ee0d0", "#fff6e5"];
+      const color = colors[Math.random() * colors.length | 0];
+
+      for (let i = 0; i < 70; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1 + Math.random() * 5;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          color
+        });
+      }
+
+      if (!running) {
+        running = true;
+        tick();
+      }
+    }
+
+    function tick() {
+      context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      particles = particles.filter((particle) => particle.life > 0);
+
+      for (const particle of particles) {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.vx *= 0.97;
+        particle.vy = particle.vy * 0.97 + 0.07;
+        particle.life -= 0.012;
+        context.globalAlpha = Math.max(particle.life, 0);
+        context.fillStyle = particle.color;
+        context.fillRect(particle.x, particle.y, 4, 4);
+      }
+
+      if (particles.length) {
+        requestAnimationFrame(tick);
+      } else {
+        running = false;
+        context.globalAlpha = 1;
+      }
+    }
+
+    function openGift() {
+      main.classList.add("open");
+      message.setAttribute("aria-hidden", "false");
+      if (calm) return;
+
+      burst(window.innerWidth / 2, window.innerHeight / 2);
+      for (let i = 1; i < 9; i++) {
+        timers.push(setTimeout(() => {
+          burst(window.innerWidth * (0.15 + Math.random() * 0.7), window.innerHeight * (0.1 + Math.random() * 0.4));
+        }, i * 450));
+      }
+    }
+
+    function wrapGift() {
+      timers.forEach(clearTimeout);
+      timers = [];
+      particles = [];
+      context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      context.globalAlpha = 1;
+      main.classList.remove("open");
+      message.setAttribute("aria-hidden", "true");
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+    gift.addEventListener("click", openGift);
+    again.addEventListener("click", wrapGift);
+  </script>
+</body>
+</html>
